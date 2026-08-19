@@ -14,12 +14,16 @@ import { Publications } from './components/Publications';
 import { TeachingPhilosophy } from './components/TeachingPhilosophy';
 import { Testimonials } from './components/Testimonials';
 import { Contact } from './components/Contact';
+import { Services } from './components/Services';
+import { Courses } from './components/Courses';
+import { Blog } from './components/Blog';
+import { PrivacyPolicy, TermsAndConditions } from './components/LegalPages';
 import { Footer } from './components/Footer';
 import { LightboxModal } from './components/LightboxModal';
 import { AppointmentModal } from './components/AppointmentModal';
 import { Award } from './types';
 import { PERSONAL_INFO } from './data/portfolioData';
-import { BookOpen, User, Briefcase, Award as AwardIcon, FileText, Image, Mail, ArrowRight, Shield, Star, CheckCircle, GraduationCap } from 'lucide-react';
+import { BookOpen, User, Briefcase, Award as AwardIcon, FileText, Image, Mail, ArrowRight, Shield, Star, CheckCircle, GraduationCap, Sparkles } from 'lucide-react';
 
 // ScrollToTop component for smooth route changes
 function ScrollToTop() {
@@ -31,17 +35,21 @@ function ScrollToTop() {
 }
 
 // Top Multi-Page Header Navigation
-function AppHeader({ darkMode, setDarkMode, onOpenAppointment }: { darkMode: boolean; setDarkMode: (val: boolean) => void; onOpenAppointment: () => void }) {
+function AppHeader({ onOpenAppointment }: { onOpenAppointment: () => void }) {
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const pages = [
     { name: 'Home', path: '/' },
     { name: 'Biography', path: '/about' },
-    { name: 'Academic Experience', path: '/experience' },
-    { name: 'Leadership & Board', path: '/leadership' },
-    { name: 'Research & Publications', path: '/research' },
-    { name: 'Honors & Awards', path: '/awards' },
+    { name: 'Services', path: '/services' },
+    { name: 'Courses', path: '/courses' },
+    { name: 'Experience', path: '/experience' },
+    { name: 'Leadership', path: '/leadership' },
+    { name: 'Research', path: '/research' },
+    { name: 'Awards', path: '/awards' },
+    { name: 'Blog', path: '/blog' },
+    { name: 'Testimonials', path: '/testimonials' },
     { name: 'Contact', path: '/contact' },
   ];
 
@@ -100,14 +108,6 @@ function AppHeader({ darkMode, setDarkMode, onOpenAppointment }: { darkMode: boo
             <span className="sm:hidden">Book</span>
           </button>
 
-          <button
-            onClick={() => setDarkMode(!darkMode)}
-            className="p-2 rounded-lg bg-[#FFFFFF] dark:bg-[#091726] border border-gray-300 dark:border-gray-700 text-[#0E2A47] dark:text-[#C8A04D]"
-            aria-label="Toggle Theme"
-          >
-            {darkMode ? '☀️' : '🌙'}
-          </button>
-
           {/* Mobile Menu Trigger */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
@@ -161,15 +161,37 @@ function HomePage({ onOpenAppointment }: { onOpenAppointment: () => void }) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             <Link to="/about" className="p-6 rounded-2xl bg-[#F8F7F3] dark:bg-[#081B30] border border-[#C8A04D]/30 hover:border-[#C8A04D] shadow-sm hover:shadow-lg transition-all group">
               <User className="w-8 h-8 text-[#C8A04D] mb-3 group-hover:scale-110 transition-transform" />
               <h3 className="font-serif text-xl font-bold text-[#0E2A47] dark:text-[#F8F7F3]">Biography & Origin</h3>
               <p className="text-xs text-gray-500 dark:text-gray-400 mt-1.5 leading-relaxed">
-                Discover the academic upbringing, educational background, and core pedagogical interests.
+                Discover the academic upbringing, educational background, and core pedagogical philosophy.
               </p>
               <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#C8A04D]">
                 Read Profile <ArrowRight className="w-3.5 h-3.5" />
+              </span>
+            </Link>
+
+            <Link to="/services" className="p-6 rounded-2xl bg-[#F8F7F3] dark:bg-[#081B30] border border-[#C8A04D]/30 hover:border-[#C8A04D] shadow-sm hover:shadow-lg transition-all group">
+              <GraduationCap className="w-8 h-8 text-[#C8A04D] mb-3 group-hover:scale-110 transition-transform" />
+              <h3 className="font-serif text-xl font-bold text-[#0E2A47] dark:text-[#F8F7F3]">Academic Services</h3>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1.5 leading-relaxed">
+                Curriculum design, faculty training workshops, institutional governance, and research advisory.
+              </p>
+              <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#C8A04D]">
+                Explore Services <ArrowRight className="w-3.5 h-3.5" />
+              </span>
+            </Link>
+
+            <Link to="/courses" className="p-6 rounded-2xl bg-[#F8F7F3] dark:bg-[#081B30] border border-[#C8A04D]/30 hover:border-[#C8A04D] shadow-sm hover:shadow-lg transition-all group">
+              <BookOpen className="w-8 h-8 text-[#C8A04D] mb-3 group-hover:scale-110 transition-transform" />
+              <h3 className="font-serif text-xl font-bold text-[#0E2A47] dark:text-[#F8F7F3]">Courses & Curriculum</h3>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1.5 leading-relaxed">
+                Postcolonial literature, classical poetics, English stylistics, and critical thinking syllabi.
+              </p>
+              <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#C8A04D]">
+                View Syllabi <ArrowRight className="w-3.5 h-3.5" />
               </span>
             </Link>
 
@@ -195,14 +217,14 @@ function HomePage({ onOpenAppointment }: { onOpenAppointment: () => void }) {
               </span>
             </Link>
 
-            <Link to="/awards" className="p-6 rounded-2xl bg-[#F8F7F3] dark:bg-[#081B30] border border-[#C8A04D]/30 hover:border-[#C8A04D] shadow-sm hover:shadow-lg transition-all group">
-              <AwardIcon className="w-8 h-8 text-[#C8A04D] mb-3 group-hover:scale-110 transition-transform" />
-              <h3 className="font-serif text-xl font-bold text-[#0E2A47] dark:text-[#F8F7F3]">Honors & Awards</h3>
+            <Link to="/blog" className="p-6 rounded-2xl bg-[#F8F7F3] dark:bg-[#081B30] border border-[#C8A04D]/30 hover:border-[#C8A04D] shadow-sm hover:shadow-lg transition-all group">
+              <Sparkles className="w-8 h-8 text-[#C8A04D] mb-3 group-hover:scale-110 transition-transform" />
+              <h3 className="font-serif text-xl font-bold text-[#0E2A47] dark:text-[#F8F7F3]">Articles & Essays</h3>
               <p className="text-xs text-gray-500 dark:text-gray-400 mt-1.5 leading-relaxed">
-                Award conferrals, academic certificates, merit shields, and recognized pedagogical honors.
+                Pedagogical reflections, literary criticisms, and thoughts on higher education reform.
               </p>
               <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#C8A04D]">
-                View Awards <ArrowRight className="w-3.5 h-3.5" />
+                Read Essays <ArrowRight className="w-3.5 h-3.5" />
               </span>
             </Link>
           </div>
@@ -262,11 +284,64 @@ function AwardsPage({ onSelectAward }: { onSelectAward: (a: Award) => void }) {
   );
 }
 
-// PAGE 7: CONTACT PAGE
+// PAGE 7: SERVICES PAGE
+function ServicesPage({ onOpenAppointment }: { onOpenAppointment: () => void }) {
+  return (
+    <div className="py-8">
+      <Services onOpenAppointmentModal={onOpenAppointment} />
+    </div>
+  );
+}
+
+// PAGE 8: COURSES PAGE
+function CoursesPage() {
+  return (
+    <div className="py-8">
+      <Courses />
+    </div>
+  );
+}
+
+// PAGE 9: BLOG PAGE
+function BlogPage() {
+  return (
+    <div className="py-8">
+      <Blog />
+    </div>
+  );
+}
+
+// PAGE 10: TESTIMONIALS PAGE
+function TestimonialsPage() {
+  return (
+    <div className="py-8">
+      <Testimonials />
+    </div>
+  );
+}
+
+// PAGE 11: CONTACT PAGE
 function ContactPage({ onOpenAppointment }: { onOpenAppointment: () => void }) {
   return (
     <div className="py-8">
       <Contact onOpenAppointmentModal={onOpenAppointment} />
+    </div>
+  );
+}
+
+// PAGE 12 & 13: LEGAL PAGES
+function PrivacyPolicyPage() {
+  return (
+    <div className="py-8">
+      <PrivacyPolicy />
+    </div>
+  );
+}
+
+function TermsAndConditionsPage() {
+  return (
+    <div className="py-8">
+      <TermsAndConditions />
     </div>
   );
 }
@@ -316,21 +391,28 @@ export default function App() {
         
         <div>
           <AppHeader
-            darkMode={darkMode}
-            setDarkMode={setDarkMode}
             onOpenAppointment={() => setIsAppointmentOpen(true)}
           />
 
           <main className="min-h-[70vh]">
             <Routes>
+              {/* Sitemap & Core Navigation Routes */}
               <Route path="/" element={<HomePage onOpenAppointment={() => setIsAppointmentOpen(true)} />} />
               <Route path="/about" element={<AboutPage />} />
+              <Route path="/services" element={<ServicesPage onOpenAppointment={() => setIsAppointmentOpen(true)} />} />
+              <Route path="/courses" element={<CoursesPage />} />
+              <Route path="/testimonials" element={<TestimonialsPage />} />
+              <Route path="/blog" element={<BlogPage />} />
+              <Route path="/contact" element={<ContactPage onOpenAppointment={() => setIsAppointmentOpen(true)} />} />
+              <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+              <Route path="/terms-and-conditions" element={<TermsAndConditionsPage />} />
+
+              {/* Extended Portfolio Routes */}
               <Route path="/experience" element={<ExperiencePage />} />
               <Route path="/leadership" element={<LeadershipPage />} />
               <Route path="/research" element={<ResearchPage />} />
               <Route path="/awards" element={<AwardsPage onSelectAward={handleSelectAward} />} />
               <Route path="/gallery" element={<AwardsPage onSelectAward={handleSelectAward} />} />
-              <Route path="/contact" element={<ContactPage onOpenAppointment={() => setIsAppointmentOpen(true)} />} />
             </Routes>
           </main>
         </div>

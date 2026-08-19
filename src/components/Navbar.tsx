@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Moon, Sun, BookOpen, Calendar, Download, ChevronRight } from 'lucide-react';
+import { Menu, X, BookOpen, Calendar, Download, ChevronRight } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
 interface NavbarProps {
@@ -154,25 +154,10 @@ export const Navbar: React.FC<NavbarProps> = ({
               <Calendar className="w-3.5 h-3.5 text-[#C8A04D]" />
               <span>Consultation</span>
             </button>
-
-            <button
-              onClick={() => setDarkMode(!darkMode)}
-              className="p-2 rounded-lg bg-[#F8F7F3] dark:bg-[#091726] border border-gray-300 dark:border-gray-700 text-[#0E2A47] dark:text-[#C8A04D] hover:scale-105 transition-all"
-              aria-label="Toggle Theme"
-            >
-              {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </button>
           </div>
 
           {/* Mobile Menu Button */}
           <div className="flex lg:hidden items-center gap-2">
-            <button
-              onClick={() => setDarkMode(!darkMode)}
-              className="p-2 rounded-lg bg-[#F8F7F3] dark:bg-[#091726] border border-gray-300 dark:border-gray-700 text-[#0E2A47] dark:text-[#C8A04D]"
-            >
-              {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </button>
-
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-2 rounded-lg bg-[#0E2A47] text-[#F8F7F3] hover:bg-[#C8A04D] transition-colors"

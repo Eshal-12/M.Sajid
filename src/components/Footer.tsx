@@ -51,23 +51,27 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Quick Navigation Links */}
-          <div className="md:col-span-3 space-y-3">
+          <div className="md:col-span-4 space-y-3">
             <h4 className="font-serif text-lg font-bold text-[#C8A04D] border-b border-[#C8A04D]/30 pb-1">
               Quick Pages
             </h4>
             <ul className="grid grid-cols-2 gap-2 text-xs text-gray-300">
               <li><Link to="/" className="hover:text-[#C8A04D] transition-colors">Home</Link></li>
               <li><Link to="/about" className="hover:text-[#C8A04D] transition-colors">Biography</Link></li>
+              <li><Link to="/services" className="hover:text-[#C8A04D] transition-colors">Services</Link></li>
+              <li><Link to="/courses" className="hover:text-[#C8A04D] transition-colors">Courses</Link></li>
               <li><Link to="/experience" className="hover:text-[#C8A04D] transition-colors">Experience</Link></li>
               <li><Link to="/leadership" className="hover:text-[#C8A04D] transition-colors">Leadership</Link></li>
               <li><Link to="/research" className="hover:text-[#C8A04D] transition-colors">Research</Link></li>
               <li><Link to="/awards" className="hover:text-[#C8A04D] transition-colors">Honors & Awards</Link></li>
+              <li><Link to="/testimonials" className="hover:text-[#C8A04D] transition-colors">Testimonials</Link></li>
+              <li><Link to="/blog" className="hover:text-[#C8A04D] transition-colors">Articles & Blog</Link></li>
               <li><Link to="/contact" className="hover:text-[#C8A04D] transition-colors">Contact</Link></li>
             </ul>
           </div>
 
           {/* Scholarly Profiles & Journal Links */}
-          <div className="md:col-span-4 space-y-3">
+          <div className="md:col-span-3 space-y-3">
             <h4 className="font-serif text-lg font-bold text-[#C8A04D] border-b border-[#C8A04D]/30 pb-1">
               Scholarly & Journal Portals
             </h4>
@@ -80,7 +84,7 @@ export const Footer: React.FC = () => {
               >
                 <div className="flex items-center gap-2">
                   <BookOpen className="w-4 h-4 text-[#C8A04D]" />
-                  <span className="font-bold text-gray-200 group-hover:text-[#C8A04D]">The Indus Auguries Journal</span>
+                  <span className="font-bold text-gray-200 group-hover:text-[#C8A04D]">The Indus Auguries</span>
                 </div>
                 <Globe className="w-3.5 h-3.5 text-gray-400 group-hover:text-[#C8A04D]" />
               </a>
@@ -93,7 +97,7 @@ export const Footer: React.FC = () => {
               >
                 <div className="flex items-center gap-2">
                   <Globe className="w-4 h-4 text-[#C8A04D]" />
-                  <span className="font-bold text-gray-200 group-hover:text-[#C8A04D]">Google Scholar Index</span>
+                  <span className="font-bold text-gray-200 group-hover:text-[#C8A04D]">Google Scholar</span>
                 </div>
                 <Globe className="w-3.5 h-3.5 text-gray-400 group-hover:text-[#C8A04D]" />
               </a>
@@ -105,6 +109,12 @@ export const Footer: React.FC = () => {
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
           <p>© {new Date().getFullYear()} Muhammad Sajid. All rights reserved.</p>
+
+          <div className="flex items-center gap-4">
+            <Link to="/privacy-policy" className="hover:text-[#C8A04D] transition-colors">Privacy Policy</Link>
+            <span>•</span>
+            <Link to="/terms-and-conditions" className="hover:text-[#C8A04D] transition-colors">Terms & Conditions</Link>
+          </div>
           
           <button
             onClick={scrollToTop}
