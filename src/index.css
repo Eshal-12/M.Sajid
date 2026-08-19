@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-display: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  
+  --color-navy-900: #081B30;
+  --color-navy: #0E2A47;
+  --color-navy-light: #163C63;
+  --color-gold: #C8A04D;
+  --color-gold-hover: #B58D3A;
+  --color-gold-light: #F4E8C1;
+  --color-ivory: #F8F7F3;
+  --color-ivory-card: #FFFFFF;
+  --color-darktext: #1E1E1E;
+  --color-accentgray: #6B7280;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+}
+
+/* Custom smooth scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F8F7F3;
+}
+::-webkit-scrollbar-thumb {
+  background: #C8A04D;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0E2A47;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #091522;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #C8A04D;
+}
+
+/* Lightbox animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-lightbox {
+  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
