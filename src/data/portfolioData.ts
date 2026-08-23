@@ -40,9 +40,9 @@ Grounded in classical humanism and rigorous modern pedagogy, Muhammad Sajid comb
   motto: 'Veritas, Illuminatio, Sapientia — Truth, Enlightenment, Wisdom',
   contact: {
     email: 'm.sajid.scholar@academic.edu.pk',
-    phone: '+92 300 1234567',
-    whatsapp: '+92 300 1234567',
-    whatsappNumber: '923001234567',
+    phone: '+92 345 9889876',
+    whatsapp: '+92 345 9889876',
+    whatsappNumber: '923459889876',
     office: 'Department of Humanities & Academic Administration, Main Campus',
     address: 'Khyber Pakhtunkhwa, Pakistan',
     officeHours: 'Monday – Thursday: 10:00 AM – 2:00 PM (By Appointment)'

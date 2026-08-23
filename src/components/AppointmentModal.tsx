@@ -25,7 +25,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({ isOpen, onCl
 
   if (!isOpen) return null;
 
-  const whatsappPhone = PERSONAL_INFO.contact.whatsappNumber || '923001234567';
+  const whatsappPhone = PERSONAL_INFO.contact.whatsappNumber || '923459889876';
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

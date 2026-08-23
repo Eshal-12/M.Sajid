@@ -17,7 +17,7 @@ export const Contact: React.FC<ContactProps> = ({ onOpenAppointmentModal }) => {
   const [submitted, setSubmitted] = useState(false);
   const [whatsappUrl, setWhatsappUrl] = useState('');
 
-  const whatsappPhone = PERSONAL_INFO.contact.whatsappNumber || '923001234567';
+  const whatsappPhone = PERSONAL_INFO.contact.whatsappNumber || '923459889876';
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
