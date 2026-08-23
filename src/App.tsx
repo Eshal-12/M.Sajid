@@ -1,7 +1,6 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-dom';
 import { useState, useEffect } from 'react';
-import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
 import { Statistics } from './components/Statistics';
@@ -23,7 +22,11 @@ import { LightboxModal } from './components/LightboxModal';
 import { AppointmentModal } from './components/AppointmentModal';
 import { Award } from './types';
 import { PERSONAL_INFO } from './data/portfolioData';
-import { BookOpen, User, Briefcase, Award as AwardIcon, FileText, Image, Mail, ArrowRight, Shield, Star, CheckCircle, GraduationCap, Sparkles } from 'lucide-react';
+import { 
+  BookOpen, User, Briefcase, Award as AwardIcon, FileText, Mail, 
+  ArrowRight, Shield, Star, CheckCircle, GraduationCap, Sparkles, 
+  Menu, X, MessageSquare, Compass, Phone 
+} from 'lucide-react';
 
 // ScrollToTop component for smooth route changes
 function ScrollToTop() {
@@ -40,26 +43,31 @@ function AppHeader({ onOpenAppointment }: { onOpenAppointment: () => void }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const pages = [
-    { name: 'Home', path: '/' },
-    { name: 'Biography', path: '/about' },
-    { name: 'Services', path: '/services' },
-    { name: 'Courses', path: '/courses' },
-    { name: 'Experience', path: '/experience' },
-    { name: 'Leadership', path: '/leadership' },
-    { name: 'Research', path: '/research' },
-    { name: 'Awards', path: '/awards' },
-    { name: 'Blog', path: '/blog' },
-    { name: 'Testimonials', path: '/testimonials' },
-    { name: 'Contact', path: '/contact' },
+    { name: 'Home', path: '/', icon: Compass },
+    { name: 'Biography', path: '/about', icon: User },
+    { name: 'Services', path: '/services', icon: GraduationCap },
+    { name: 'Courses', path: '/courses', icon: BookOpen },
+    { name: 'Experience', path: '/experience', icon: Briefcase },
+    { name: 'Leadership', path: '/leadership', icon: Shield },
+    { name: 'Research', path: '/research', icon: FileText },
+    { name: 'Awards', path: '/awards', icon: AwardIcon },
+    { name: 'Blog', path: '/blog', icon: Sparkles },
+    { name: 'Testimonials', path: '/testimonials', icon: Star },
+    { name: 'Contact', path: '/contact', icon: Mail },
   ];
+
+  // Close menu when route changes
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [location.pathname]);
 
   return (
     <header className="sticky top-0 z-50 bg-[#F8F7F3]/95 dark:bg-[#081B30]/95 backdrop-blur-md border-b border-[#C8A04D]/30 transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-3.5 flex items-center justify-between">
         
         {/* Brand */}
-        <Link to="/" className="flex items-center gap-3 group">
-          <div className="w-11 h-11 rounded-full border-2 border-[#C8A04D] overflow-hidden bg-[#0E2A47] shrink-0 shadow-md group-hover:scale-105 transition-transform">
+        <Link to="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0">
+          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border-2 border-[#C8A04D] overflow-hidden bg-[#0E2A47] shrink-0 shadow-md group-hover:scale-105 transition-transform">
             <img
               src={PERSONAL_INFO.logoUrl}
               alt="Muhammad Sajid Logo"
@@ -67,25 +75,25 @@ function AppHeader({ onOpenAppointment }: { onOpenAppointment: () => void }) {
               className="w-full h-full object-cover"
             />
           </div>
-          <div>
-            <span className="font-serif text-xl sm:text-2xl font-bold text-[#0E2A47] dark:text-[#F8F7F3] group-hover:text-[#C8A04D] transition-colors">
+          <div className="truncate">
+            <span className="font-serif text-lg sm:text-xl lg:text-2xl font-bold text-[#0E2A47] dark:text-[#F8F7F3] group-hover:text-[#C8A04D] transition-colors block leading-tight">
               Muhammad Sajid
             </span>
-            <span className="block text-[10px] font-semibold tracking-widest uppercase text-[#C8A04D]">
-              Senior Educator & Literary Scholar
+            <span className="block text-[9px] sm:text-[10px] font-semibold tracking-wider uppercase text-[#C8A04D] truncate">
+              Senior Educator & Scholar
             </span>
           </div>
         </Link>
 
         {/* Desktop Route Links */}
-        <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
+        <nav className="hidden xl:flex items-center gap-1">
           {pages.map((p) => {
             const isActive = location.pathname === p.path;
             return (
               <Link
                 key={p.path}
                 to={p.path}
-                className={`px-3 py-1.5 rounded-lg text-xs xl:text-sm font-semibold transition-all ${
+                className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   isActive
                     ? 'bg-[#0E2A47] text-[#F8F7F3] dark:bg-[#C8A04D] dark:text-[#0E2A47] shadow-md'
                     : 'text-[#1E1E1E]/80 dark:text-[#F8F7F3]/80 hover:text-[#0E2A47] dark:hover:text-[#C8A04D] hover:bg-[#C8A04D]/10'
@@ -101,40 +109,48 @@ function AppHeader({ onOpenAppointment }: { onOpenAppointment: () => void }) {
         <div className="flex items-center gap-2 sm:gap-3">
           <button
             onClick={onOpenAppointment}
-            className="px-3.5 py-1.5 rounded-lg bg-[#0E2A47] hover:bg-[#C8A04D] text-[#F8F7F3] hover:text-[#0E2A47] font-semibold text-xs transition-all shadow-md flex items-center gap-1.5"
+            className="px-3 sm:px-3.5 py-2 sm:py-2 rounded-xl bg-[#0E2A47] hover:bg-[#C8A04D] text-[#F8F7F3] hover:text-[#0E2A47] font-semibold text-xs transition-all shadow-md flex items-center gap-1.5 cursor-pointer"
           >
             <Mail className="w-3.5 h-3.5 text-[#C8A04D]" />
-            <span className="hidden sm:inline">Book Consultation</span>
-            <span className="sm:hidden">Book</span>
+            <span className="hidden md:inline">Book Consultation</span>
+            <span className="md:hidden">Book</span>
           </button>
 
           {/* Mobile Menu Trigger */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden p-2 rounded-lg bg-[#0E2A47] text-[#F8F7F3]"
+            aria-label="Toggle Navigation Menu"
+            className="xl:hidden p-2 rounded-xl bg-[#0E2A47] text-[#F8F7F3] hover:bg-[#C8A04D] hover:text-[#0E2A47] transition-all cursor-pointer"
           >
-            {mobileOpen ? '✕' : '☰'}
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden bg-[#FFFFFF] dark:bg-[#081B30] border-b border-[#C8A04D]/30 px-4 py-4 space-y-2">
-          {pages.map((p) => (
-            <Link
-              key={p.path}
-              to={p.path}
-              onClick={() => setMobileOpen(false)}
-              className={`block px-4 py-2 rounded-lg text-sm font-semibold ${
-                location.pathname === p.path
-                  ? 'bg-[#0E2A47] text-[#F8F7F3] dark:bg-[#C8A04D] dark:text-[#0E2A47]'
-                  : 'text-[#0E2A47] dark:text-[#F8F7F3]'
-              }`}
-            >
-              {p.name}
-            </Link>
-          ))}
+        <div className="xl:hidden bg-[#FFFFFF] dark:bg-[#081B30] border-b-2 border-[#C8A04D]/30 px-4 py-5 shadow-2xl max-h-[80vh] overflow-y-auto space-y-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            {pages.map((p) => {
+              const IconComponent = p.icon;
+              const isActive = location.pathname === p.path;
+              return (
+                <Link
+                  key={p.path}
+                  to={p.path}
+                  onClick={() => setMobileOpen(false)}
+                  className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all ${
+                    isActive
+                      ? 'bg-[#0E2A47] text-[#F8F7F3] dark:bg-[#C8A04D] dark:text-[#0E2A47] shadow-sm'
+                      : 'text-[#0E2A47] dark:text-[#F8F7F3] hover:bg-[#C8A04D]/15'
+                  }`}
+                >
+                  <IconComponent className={`w-4 h-4 ${isActive ? 'text-[#C8A04D] dark:text-[#0E2A47]' : 'text-[#C8A04D]'}`} />
+                  <span>{p.name}</span>
+                </Link>
+              );
+            })}
+          </div>
         </div>
       )}
     </header>

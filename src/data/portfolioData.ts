@@ -41,11 +41,13 @@ Grounded in classical humanism and rigorous modern pedagogy, Muhammad Sajid comb
   contact: {
     email: 'm.sajid.scholar@academic.edu.pk',
     phone: '+92 300 1234567',
+    whatsapp: '+92 300 1234567',
+    whatsappNumber: '923001234567',
     office: 'Department of Humanities & Academic Administration, Main Campus',
     address: 'Khyber Pakhtunkhwa, Pakistan',
     officeHours: 'Monday – Thursday: 10:00 AM – 2:00 PM (By Appointment)'
   },
-  portraitUrl: 'https://scontent.fisb5-2.fna.fbcdn.net/v/t39.30808-6/690628616_26869489669337321_5686454474977689362_n.jpg?stp=dst-jpg_tt6&cstp=mx1536x2048&ctp=s1536x2048&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=l3fcD_2Vbi0Q7kNvwHHA1aP&_nc_oc=Adp_mbF-mIQvqckJK3mavnYa9bsArNnsCEogQokWSJhNrbj4Pa5OelksjLCJu7Vq46M&_nc_zt=23&_nc_ht=scontent.fisb5-2.fna&_nc_gid=fo1lamemlycE7-do8BbaKQ&_nc_ss=7b2a8&oh=00_AQEHX1cdRUMvpVkLE4ss_RXRJEZrgt-9IiuXoIDC5w10ig&oe=6A7BA031',
+  portraitUrl: 'https://lh3.googleusercontent.com/d/1_rsAOJ7dZott9wdSlVxA1PKY6rxAgfQK',
   cvPdfUrl: '#download-cv'
 };
 
