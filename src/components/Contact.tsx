@@ -41,11 +41,17 @@ _Sent via academic portfolio portal_`;
     setWhatsappUrl(generatedUrl);
     setSubmitted(true);
 
-    // Try to open WhatsApp in new tab / app
+    // Directly open WhatsApp with recipient +92 345 9889876
     try {
-      window.open(generatedUrl, '_blank', 'noopener,noreferrer');
+      const link = document.createElement('a');
+      link.href = generatedUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
     } catch {
-      // If popup blocked, user can click the direct button on screen
+      window.open(generatedUrl, '_blank', 'noopener,noreferrer');
     }
   };
 

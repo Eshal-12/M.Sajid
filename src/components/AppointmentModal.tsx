@@ -53,9 +53,15 @@ _Submitted via academic portal consultation booking_`;
     setSubmitted(true);
 
     try {
-      window.open(generatedUrl, '_blank', 'noopener,noreferrer');
+      const link = document.createElement('a');
+      link.href = generatedUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
     } catch {
-      // User can click on-screen WhatsApp button
+      window.open(generatedUrl, '_blank', 'noopener,noreferrer');
     }
   };
 
